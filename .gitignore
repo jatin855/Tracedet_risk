@@ -1,0 +1,29 @@
+# Datasets
+ShenxuC/
+
+
+# Model caches / downloaded weights
+model_cache/
+*.safetensors
+*.bin
+*.pth
+
+
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# Conda / environment
+my_requirements.txt
+environment.yml.backup
+
+# OS / editor junk
+.DS_Store
+.vscode/
+*.swp
+
+# HuggingFace cache
+.cache/

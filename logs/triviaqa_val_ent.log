@@ -1,0 +1,74 @@
+>>> entropy.py started
+Loading checkpoint shards:   0%|          | 0/6 [00:00<?, ?it/s]Loading checkpoint shards:  17%|█▋        | 1/6 [00:00<00:02,  1.97it/s]Loading checkpoint shards:  33%|███▎      | 2/6 [00:00<00:01,  3.08it/s]Loading checkpoint shards:  50%|█████     | 3/6 [00:02<00:02,  1.20it/s]Loading checkpoint shards:  67%|██████▋   | 4/6 [00:02<00:01,  1.63it/s]Loading checkpoint shards:  83%|████████▎ | 5/6 [00:02<00:00,  2.00it/s]Loading checkpoint shards: 100%|██████████| 6/6 [00:02<00:00,  2.44it/s]Loading checkpoint shards: 100%|██████████| 6/6 [00:02<00:00,  2.03it/s]
+Traceback (most recent call last):
+  File "/home/ee/phd/eez248435/.conda/envs/Tracedet/lib/python3.10/site-packages/urllib3/connection.py", line 198, in _new_conn
+    sock = connection.create_connection(
+  File "/home/ee/phd/eez248435/.conda/envs/Tracedet/lib/python3.10/site-packages/urllib3/util/connection.py", line 85, in create_connection
+    raise err
+  File "/home/ee/phd/eez248435/.conda/envs/Tracedet/lib/python3.10/site-packages/urllib3/util/connection.py", line 73, in create_connection
+    sock.connect(sa)
+OSError: [Errno 101] Network is unreachable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ee/phd/eez248435/.conda/envs/Tracedet/lib/python3.10/site-packages/urllib3/connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+  File "/home/ee/phd/eez248435/.conda/envs/Tracedet/lib/python3.10/site-packages/urllib3/connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "/home/ee/phd/eez248435/.conda/envs/Tracedet/lib/python3.10/site-packages/urllib3/connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "/home/ee/phd/eez248435/.conda/envs/Tracedet/lib/python3.10/site-packages/urllib3/connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+  File "/home/ee/phd/eez248435/.conda/envs/Tracedet/lib/python3.10/site-packages/urllib3/connection.py", line 753, in connect
+    self.sock = sock = self._new_conn()
+  File "/home/ee/phd/eez248435/.conda/envs/Tracedet/lib/python3.10/site-packages/urllib3/connection.py", line 213, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPSConnection object at 0x14e09f6c9240>: Failed to establish a new connection: [Errno 101] Network is unreachable
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ee/phd/eez248435/.conda/envs/Tracedet/lib/python3.10/site-packages/requests/adapters.py", line 667, in send
+    resp = conn.urlopen(
+  File "/home/ee/phd/eez248435/.conda/envs/Tracedet/lib/python3.10/site-packages/urllib3/connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+  File "/home/ee/phd/eez248435/.conda/envs/Tracedet/lib/python3.10/site-packages/urllib3/util/retry.py", line 519, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /api/models/GSAI-ML/LLaDA-8B-Instruct/tree/main/additional_chat_templates?recursive=False&expand=False (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x14e09f6c9240>: Failed to establish a new connection: [Errno 101] Network is unreachable'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ee/phd/eez248435/.conda/envs/Tracedet/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/ee/phd/eez248435/.conda/envs/Tracedet/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/ee/phd/eez248435/TraceDet-/DLM_generate/generate_interoutput.py", line 242, in <module>
+    main()
+  File "/home/ee/phd/eez248435/TraceDet-/DLM_generate/generate_interoutput.py", line 185, in main
+    tokenizer = AutoTokenizer.from_pretrained(f'GSAI-ML/LLaDA-8B-{args.model}', trust_remote_code=True, cache_dir=f'{Path}/llada_model_{args.model}')
+  File "/home/ee/phd/eez248435/.conda/envs/Tracedet/lib/python3.10/site-packages/transformers/models/auto/tokenization_auto.py", line 1050, in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+  File "/home/ee/phd/eez248435/.conda/envs/Tracedet/lib/python3.10/site-packages/transformers/tokenization_utils_base.py", line 1957, in from_pretrained
+    for template in list_repo_templates(
+  File "/home/ee/phd/eez248435/.conda/envs/Tracedet/lib/python3.10/site-packages/transformers/utils/hub.py", line 161, in list_repo_templates
+    return [
+  File "/home/ee/phd/eez248435/.conda/envs/Tracedet/lib/python3.10/site-packages/transformers/utils/hub.py", line 161, in <listcomp>
+    return [
+  File "/home/ee/phd/eez248435/.conda/envs/Tracedet/lib/python3.10/site-packages/huggingface_hub/hf_api.py", line 3168, in list_repo_tree
+    for path_info in paginate(path=tree_url, headers=headers, params={"recursive": recursive, "expand": expand}):
+  File "/home/ee/phd/eez248435/.conda/envs/Tracedet/lib/python3.10/site-packages/huggingface_hub/utils/_pagination.py", line 36, in paginate
+    r = session.get(path, params=params, headers=headers)
+  File "/home/ee/phd/eez248435/.conda/envs/Tracedet/lib/python3.10/site-packages/requests/sessions.py", line 602, in get
+    return self.request("GET", url, **kwargs)
+  File "/home/ee/phd/eez248435/.conda/envs/Tracedet/lib/python3.10/site-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/ee/phd/eez248435/.conda/envs/Tracedet/lib/python3.10/site-packages/requests/sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/ee/phd/eez248435/.conda/envs/Tracedet/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 96, in send
+    return super().send(request, *args, **kwargs)
+  File "/home/ee/phd/eez248435/.conda/envs/Tracedet/lib/python3.10/site-packages/requests/adapters.py", line 700, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: (MaxRetryError("HTTPSConnectionPool(host='huggingface.co', port=443): Max retries exceeded with url: /api/models/GSAI-ML/LLaDA-8B-Instruct/tree/main/additional_chat_templates?recursive=False&expand=False (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x14e09f6c9240>: Failed to establish a new connection: [Errno 101] Network is unreachable'))"), '(Request ID: 4d1693fc-ce34-4e1d-8504-77a86fa32a4d)')
+�    | 110/200 [09:21<07:31,  5.02s/it] 56%|█████▌    | 111/200 [09:26<07:25,  5.01s/it] 56%|█████▌    | 112/200 [09:31<07:22,  5.02s/it] 56%|█████▋    | 113/200 [09:36<07:16,  5.02s/it] 57%|█████▋    | 114/200 [09:41<07:10,  5.00s/it] 57%|█████▊    | 115/200 [09:46<07:05,  5.01s/it] 58%|█████▊    | 116/200 [09:51<07:00,  5.01s/it] 58%|█████▊    | 117/200 [09:56<06:55,  5.00s/it] 59%|█████▉    | 118/200 [10:01<06:50,  5.00s/it] 60%|█████▉    | 119/200 [10:06<06:45,  5.00s/it] 60%|██████    | 120/200 [10:11<06:40,  5.01s/it] 60%|██████    | 121/200 [10:16<06:35,  5.01s/it] 61%|██████    | 122/200 [10:21<06:32,  5.04s/it] 62%|██████▏   | 123/200 [10:26<06:26,  5.01s/it] 62%|██████▏   | 124/200 [10:31<06:22,  5.03s/it] 62%|██████▎   | 125/200 [10:36<06:16,  5.02s/it] 63%|██████▎   | 126/200 [10:41<06:10,  5.01s/it] 64%|██████▎   | 127/200 [10:46<06:05,  5.00s/it] 64%|██████▍   | 128/200 [10:51<05:59,  4.99s/it] 64%|██████▍   | 129/200 [10:56<05:56,  5.02s/it] 65%|██████▌   | 130/200 [11:01<05:50,  5.01s/it] 66%|██████▌   | 131/200 [11:06<05:46,  5.01s/it] 66%|██████▌   | 132/200 [11:12<05:44,  5.07s/it] 66%|██████▋   | 133/200 [11:17<05:38,  5.06s/it] 67%|██████▋   | 134/200 [11:22<05:32,  5.04s/it] 68%|██████▊   | 135/200 [11:27<05:27,  5.04s/it] 68%|██████▊   | 136/200 [11:32<05:22,  5.04s/it] 68%|██████▊   | 137/200 [11:37<05:17,  5.04s/it] 69%|██████▉   | 138/200 [11:42<05:12,  5.04s/it] 70%|██████▉   | 139/200 [11:48<05:25,  5.34s/it] 70%|███████   | 140/200 [11:53<05:14,  5.25s/it] 70%|███████   | 141/200 [11:58<05:05,  5.18s/it] 71%|███████   | 142/200 [12:03<04:59,  5.16s/it] 72%|███████▏  | 143/200 [12:08<04:51,  5.12s/it] 72%|███████▏  | 144/200 [12:13<04:45,  5.09s/it] 72%|███████▎  | 145/200 [12:18<04:38,  5.06s/it] 73%|███████▎  | 146/200 [12:23<04:32,  5.05s/it] 74%|███████▎  | 147/200 [12:28<04:28,  5.06s/it] 74%|███████▍  | 148/200 [12:33<04:23,  5.07s/it] 74%|███████▍  | 149/200 [12:38<04:18,  5.06s/it] 75%|███████▌  | 150/200 [12:43<04:12,  5.05s/it] 76%|███████▌  | 151/200 [12:48<04:07,  5.04s/it] 76%|███████▌  | 152/200 [12:53<04:03,  5.07s/it] 76%|███████▋  | 153/200 [12:58<03:58,  5.07s/it] 77%|███████▋  | 154/200 [13:03<03:52,  5.06s/it] 78%|███████▊  | 155/200 [13:09<03:48,  5.09s/it] 78%|███████▊  | 156/200 [13:14<03:43,  5.07s/it] 78%|███████▊  | 157/200 [13:19<03:37,  5.05s/it] 79%|███████▉  | 158/200 [13:24<03:31,  5.04s/it] 80%|███████▉  | 159/200 [13:29<03:26,  5.03s/it] 80%|████████  | 160/200 [13:34<03:22,  5.07s/it] 80%|████████  | 161/200 [13:39<03:18,  5.08s/it] 81%|████████  | 162/200 [13:44<03:12,  5.07s/it] 82%|████████▏ | 163/200 [13:49<03:07,  5.05s/it] 82%|████████▏ | 164/200 [13:54<03:01,  5.05s/it] 82%|████████▎ | 165/200 [13:59<02:57,  5.06s/it] 83%|████████▎ | 166/200 [14:04<02:52,  5.07s/it] 84%|████████▎ | 167/200 [14:09<02:47,  5.07s/it] 84%|████████▍ | 168/200 [14:14<02:41,  5.06s/it] 84%|████████▍ | 169/200 [14:19<02:36,  5.05s/it] 85%|████████▌ | 170/200 [14:24<02:31,  5.04s/it] 86%|████████▌ | 171/200 [14:29<02:26,  5.05s/it] 86%|████████▌ | 172/200 [14:34<02:21,  5.04s/it] 86%|████████▋ | 173/200 [14:40<02:17,  5.08s/it] 87%|████████▋ | 174/200 [14:45<02:11,  5.07s/it] 88%|████████▊ | 175/200 [14:50<02:06,  5.05s/it] 88%|████████▊ | 176/200 [14:55<02:01,  5.04s/it] 88%|████████▊ | 177/200 [15:00<01:55,  5.02s/it] 89%|████████▉ | 178/200 [15:05<01:50,  5.02s/it] 90%|████████▉ | 179/200 [15:10<01:45,  5.02s/it] 90%|█████████ | 180/200 [15:15<01:40,  5.01s/it] 90%|█████████ | 181/200 [15:20<01:35,  5.03s/it] 91%|█████████ | 182/200 [15:25<01:30,  5.04s/it] 92%|█████████▏| 183/200 [15:30<01:26,  5.06s/it] 92%|█████████▏| 184/200 [15:35<01:20,  5.06s/it] 92%|█████████▎| 185/200 [15:40<01:15,  5.06s/it] 93%|█████████▎| 186/200 [15:45<01:11,  5.07s/it] 94%|█████████▎| 187/200 [15:50<01:05,  5.07s/it] 94%|█████████▍| 188/200 [15:55<01:00,  5.05s/it] 94%|█████████▍| 189/200 [16:00<00:55,  5.05s/it] 95%|█████████▌| 190/200 [16:05<00:50,  5.04s/it] 96%|█████████▌| 191/200 [16:10<00:45,  5.05s/it] 96%|█████████▌| 192/200 [16:16<00:42,  5.34s/it] 96%|█████████▋| 193/200 [16:22<00:36,  5.26s/it] 97%|█████████▋| 194/200 [16:27<00:31,  5.21s/it] 98%|█████████▊| 195/200 [16:32<00:25,  5.15s/it] 98%|█████████▊| 196/200 [16:37<00:20,  5.14s/it] 98%|█████████▊| 197/200 [16:42<00:15,  5.10s/it] 99%|█████████▉| 198/200 [16:47<00:10,  5.07s/it]100%|█████████▉| 199/200 [16:52<00:05,  5.05s/it]100%|██████████| 200/200 [16:57<00:00,  5.04s/it]100%|██████████| 200/200 [16:57<00:00,  5.09s/it]
