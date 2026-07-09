@@ -5,14 +5,18 @@
 <p align="center">
   <em>
   Figure 1: Overview of TraceDet. The framework detects hallucinations
-  in D-LLMs via generation traces and entropy-based analysis.
+  in D-LLMs via generation traces and entropy-based analysis or Risk-based analysis.
   </em>
 </p>
 
 
-# TraceDet: Tracing Hallucination Detection in Large Language Models
+# TraceDet_risk: Tracing Hallucination Detection in Large Language Models
 
-This repository contains the implementation of **TraceDet**, a comprehensive framework for detecting and analyzing hallucinations in diffusion Large Language Models (D-LLMs) through generation trace and entropy-based analysis.
+This repository contains the implementation of **TraceDet** and **TraceDet with risk calculation (inplace of entropy)**, a comprehensive framework for detecting and analyzing hallucinations in diffusion Large Language Models (D-LLMs) through generation trace and entropy-based analysis.
+
+we have two mode of Tracedet :
+1. entropy ( default Tracedet)
+2. risk    (Tracedet with risk calculation)
 
 
 ## Project Overview
@@ -27,32 +31,155 @@ TraceDet focuses on:
 ## Directory Structure
 
 ```
-TraceDet_publish/
-├── train_main.py                 # Main training script for TimeHalu model
-├── train_lstm_baseline.py        # LSTM baseline implementation
-├── train_transformer_baseline.py # Transformer baseline
-├── train_tuning.py               # Hyperparameter tuning
-├── step_entropy_ave.py           # Entropy analysis utility
-│
-├── models/                       # Model architectures
-│   └── TimeHalu.py               # Core TimeHalu model implementation
-│
-├── trainers/                     # Training utilities
-│   └── train_TimeHalu.py         # Training loop for TimeHalu
-│
-├── DLLM_generate/                # D-LLM generation
-│   ├── dream_entropy.py          # Generation from Dream models
-│   ├── data_loader.py            # Data loading utilities
-│   ├── data_generator.py         # Synthetic data generation
-│   ├── generate.py               # Generation pipeline
-│   ├── generate_interoutput.py   # Intermediate output generation
-│   └── metric_qwen.py            # Qwen model evaluation metrics
-│
-├── environment.yml               # Conda environment specification
-├── run_data.sh                   # Data processing script
-├── qwen_eval.sh                  # Qwen model evaluation script
-├── tuning.sh                     # Tuning execution script
-└── triviaqa_test_resultlist_mask.json  # TruthfulQA test results
+.
+├── DLM_generate
+│   ├── data_generator.py
+│   ├── data_loader.py
+│   ├── dream_entropy.py
+│   ├── generate_interoutput.py
+│   ├── generate.py
+│   ├── generate_risk_interoutput.py
+│   ├── metric_qwen.py
+│   ├── metric_qwen_risk.py
+│   ├── process_data
+│   │   ├── eval
+│   │   │   ├── triviaqa_test_resultlist.json
+│   │   │   ├── triviaqa_train_resultlist.json
+│   │   │   └── triviaqa_val_resultlist.json
+│   │   ├── triviaqa_Instruct_128_entropy
+│   │   │   ├── split=1.pt
+│   │   │   ├── triviaqa_ent_labellist_split.pt
+│   │   │   ├── triviaqa_test_labellist.pt
+│   │   │   ├── triviaqa_test.pt
+│   │   │   ├── triviaqa_test_resultlist.json
+│   │   │   ├── triviaqa_train_labellist.pt
+│   │   │   ├── triviaqa_train.pt
+│   │   │   ├── triviaqa_train_resultlist.json
+│   │   │   ├── triviaqa_val_labellist.pt
+│   │   │   ├── triviaqa_val.pt
+│   │   │   └── triviaqa_val_resultlist.json
+│   │   └── triviaqa_Instruct_128_risk
+│   ├── pt_data_generator_bertscore.py
+│   ├── pt_data_generator_with_answer.py
+│   └── __pycache__
+│       ├── data_loader.cpython-310.pyc
+│       ├── generate_interoutput.cpython-310.pyc
+│       ├── generate_interoutput.cpython-39.pyc
+│       └── generate_risk_interoutput.cpython-310.pyc
+├── download_dataset.sh
+├── figures
+│   └── TraceDet.png
+├── files_to_update_path.txt
+├── LICENSE
+├── logs
+│   ├── full_pipeline_output.log
+│   ├── proxy.log
+│   ├── qwen_eval.log
+│   ├── triviaqa_test_ent.log
+│   ├── triviaqa_train_ent.log
+│   └── triviaqa_val_ent.log
+├── logs_risk
+│   ├── full_pipeline.log
+│   ├── proxy.log
+│   ├── qwen_eval.log
+│   ├── run_data_risk.log
+│   ├── triviaqa_test_risk_ent.log
+│   ├── triviaqa_train_risk_ent.log
+│   └── triviaqa_val_risk_ent.log
+├── main_pipeline_risk.sh
+├── main_pipeline.sh
+├── make_split.py
+├── make_split_risk.py
+├── model_cache
+│   ├── llada_model_Instruct
+│   │   └── models--GSAI-ML--LLaDA-8B-Instruct
+│   │       ├── blobs
+│   │       ├── refs
+│   │       └── snapshots
+│   └── qwen_8B
+│       └── models--Qwen--Qwen3-8B
+│           ├── blobs
+│           ├── refs
+│           └── snapshots
+├── models
+│   ├── bc_model4.py
+│   ├── encoders
+│   │   ├── positional_enc.py
+│   │   ├── __pycache__
+│   │   │   ├── positional_enc.cpython-310.pyc
+│   │   │   ├── simple.cpython-310.pyc
+│   │   │   └── transformer_simple.cpython-310.pyc
+│   │   ├── simple.py
+│   │   └── transformer_simple.py
+│   ├── __init__.py
+│   ├── layers.py
+│   ├── mlp.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-310.pyc
+│   │   ├── layers.cpython-310.pyc
+│   │   ├── mlp.cpython-310.pyc
+│   │   ├── run_model_utils.cpython-310.pyc
+│   │   └── TimeHalu.cpython-310.pyc
+│   ├── run_model_utils.py
+│   ├── Scomb_transformer_split=1.pt
+│   └── TimeHalu.py
+├── my_requirements.sh
+├── qwen_eval_risk.sh
+├── qwen_eval.sh
+├── README.md
+├── run_data_risk.sh
+├── run_data.sh
+├── ShenxuC
+│   └── LLaDa-hallu
+│       └── datasets
+│           └── TriviaQA
+├── step_entropy_ave.py
+├── tracedet_working_env.yml
+├── trainers
+│   ├── __init__.py
+│   ├── train_TimeHalu.py
+│   └── train_transformer.py
+├── train_lstm_baseline.py
+├── train_main_interprete.py
+├── train_main.py
+├── train_main_risk.py
+├── train_transformer_baseline.py
+├── train_tuning.py
+├── triviaqa_test_resultlist_mask.json
+├── tuning.sh
+├── utils
+│   ├── attention.py
+│   ├── cl.py
+│   ├── concepts.py
+│   ├── constants.py
+│   ├── data
+│   │   ├── datasets.py
+│   │   ├── __init__.py
+│   │   ├── preprocess.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-310.pyc
+│   │   │   ├── preprocess.cpython-310.pyc
+│   │   │   ├── synth.cpython-310.pyc
+│   │   │   └── utils_phy12.cpython-310.pyc
+│   │   ├── synth.py
+│   │   └── utils_phy12.py
+│   ├── evaluation.py
+│   ├── __init__.py
+│   ├── predictors
+│   │   ├── eval.py
+│   │   ├── __init__.py
+│   │   ├── loss.py
+│   │   ├── __pycache__
+│   │   │   ├── eval.cpython-310.pyc
+│   │   │   ├── __init__.cpython-310.pyc
+│   │   │   ├── loss.cpython-310.pyc
+│   │   │   └── select_models.cpython-310.pyc
+│   │   └── select_models.py
+│   └── __pycache__
+│       ├── evaluation.cpython-310.pyc
+│       └── __init__.cpython-310.pyc
+└── weights
+    └── timehalu_triviaqa_entropy.pt
 ```
 
 ---
@@ -66,50 +193,36 @@ TraceDet_publish/
 
 ```bash
 # Create conda environment
-conda env create -f environment.yml
-conda activate python310
-
+conda env create -f tracedet_working_env.yml
+conda activate Tracedet
+bash my_requirements.sh
 ```
 
----
+```bash
+# download dataset
+
+bash download_dataset.sh
+
+```
+```bash
+# make directory for model to load
+mkdir model_cache   # directly in Tracedet folder
+
+```
+### after all this, change for name of project directory to TraceDet-  
+### ( previously it was Tracedet_risk)
+
 
 ## Reproducibility Pipeline
 
 All experiments in the paper follow a **three-step pipeline**.
-
----
-
-### Step 1: Generate LLM Outputs & Entropy Traces
-
-Run LLM generation and extract token-level entropy and intermediate hidden states.
-
+Just run a executable file.
 ```bash
-bash generate_data.sh
+# run one of the main pipeline based on mode.
+bash mainpipeline.sh   #  for entropy mode
+bash mainpipeline_risk.sh  # for risk mode
+
 ```
-This step corresponds to entropy trace signal genration from D-LLMs in the paper.
-
----
-
-### Step 2: Hallucination Annotation
-
-Automatically label hallucinations using Qwen-based evaluation.
-
-```bash
-bash qwen_eval.sh
-```
-
-### Step 3: Train TimeHalu Detector
-
-Train the temporal hallucination detection model.
-
-```bash
-python train_main.py \
-```
-
-This step corresponds to the main structure of TraceDet, following previous work of TimeX++ on the temporal infromation bottelneck modeling
-
-
----
 
 ## Citation
 
